@@ -1,0 +1,175 @@
+.contact_us_text h1{
+    font-size: 50px;
+    font-weight: 600;
+    color: #473179;
+    }
+    .contact_us_text p{
+        font-weight: 600;
+    }
+    .submit_btn{
+        background-color: #473179;
+        border: none;
+        color: white;
+        border-radius: 8px;
+        width: 100%;
+        padding: 10px 0;
+        font-weight: 600;
+        font-size: 20px;
+    }
+    .contact-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 50px 20px;
+      }
+      
+      .card {
+        background: white;
+        border-radius: 10px;
+        border: none;
+        box-shadow: 0 7px 11px rgba(0, 0,0,0.1);
+        padding: 12px;
+        transition: transform 0.2s ease-in-out;
+      }
+      
+      .card:hover {
+        transform: translateY(-5px);
+      }
+      
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 0px;
+        padding-bottom: 10px;
+        position: absolute;
+        top: -26px;
+        
+        border: none;
+        border-radius: 20px;
+        width: 130px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      
+      .card-header img {
+        width: 30px;
+        height: 30px;
+      }
+    
+      
+      .card-content .info {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 17px 0 0px;
+      }
+      
+      .card-content .desc {
+        color: #6c757d;
+        font-size: 13px;
+      }
+      
+      .action-button {
+        border: none;
+        border-radius: 5px;
+        font-weight: 300;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.3s;
+        border-radius: 59px;
+        font-size: 12px;
+        padding: 5px 20px;
+      }
+      
+      /* Individual Card Styles */
+      .call {
+        color: #6f42c1;
+        background: #EEE7FF;
+      }
+      
+      .call-btn {
+        background: linear-gradient(45deg, #473179, #8970c0);
+        color: white;
+      }
+      
+      .call-btn:hover {
+        background: #5a359b;
+      }
+      
+      .whatsapp {
+        color: #28a745;
+        background-color: #E5FFEC;
+      }
+      
+      .whatsapp-btn {
+        background: linear-gradient(45deg, #00A82D, #29D256);
+        color: white;
+      }
+      
+      .whatsapp-btn:hover {
+        background: #208837;
+      }
+      
+      .email {
+        color: #fd7e14;
+        background-color: #FCEDD8;
+      }
+      
+      .email-btn {
+        background: linear-gradient(45deg, #EA7625, #FFA05D);
+        color: white;
+      }
+      
+      .email-btn:hover {
+        background: #d66910;
+      }
+      
+      .address {
+        color: #d63384;
+        background-color: #FFEAF7;
+      }
+      
+      .address-btn {
+        background: linear-gradient(45deg, #FE1DA9, #FF5CC2);
+        color: white;
+      }
+      
+      .address-btn:hover {
+        background: #b02a6b;
+      }
+      .card-header i {
+        font-size: 16px;
+        margin-right: 10px;
+      }
+      
+      .call i {
+        color: #6f42c1;
+      }
+      
+      .whatsapp i {
+        color: #28a745;
+      }
+      
+      .email i {
+        color: #fd7e14;
+      }
+      
+      .address i {
+        color: #d63384;
+      }
+      @media (max-width: 991.98px) {
+        .contact-cards{
+            margin-top: 60px;
+        }
+      }
+      @media (max-width: 576px) {
+        .contact_us_text h1 {
+            font-size: 35px;
+            font-weight: 600;
+        }
+        .contact_us_text p {
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .submit_btn {
+            font-size: 15px;
+        }
+      }

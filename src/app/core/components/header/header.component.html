@@ -1,0 +1,101 @@
+
+
+<section>
+    <div class="contact-section-mobile">
+         <div class="contact-item phoneMobile" ><a href="tel:6260618880">
+            <i class="fas fa-phone"></i><span>+91 6260618880</span>
+        </a></div>
+       <div class="contact-item email"><a href="https://wa.me/+916260618880" target="_blank">
+        <i class="fab fa-whatsapp" style="height: 16px; font-size: 1.2em;"></i><span>+91 6260618880</span> 
+    </a></div>
+        
+      </div>
+    <div class="container pt-2 pb-2">
+        <div class="row align-items-center">
+            <!-- Logo Section -->
+            <div class="col-md-2 col-3 col-lg-2">
+                <img 
+                    class="img-fluid logo" 
+                    src="../../../../assets/images/logofooter.png" style="cursor: pointer;" loading="lazy" (click)="navigateToHome()"
+                    alt="Premire Academy Logo"
+                >
+            </div>
+
+            <!-- Contact Section -->
+            <div class="col-md-10 col-9 col-lg-10 d-flex flex-wrap justify-content-end contact_section">
+                <span class="d-flex align-items-center py-2 px-3 button phone">
+                    <a href="tel:6260618880" target="_blank">
+                        <i class="fas fa-phone"></i>
+                    <span class="ms-2 text-nowrap">+91 6260618880</span>
+                    </a>
+                    
+                </span>
+                <span class="d-flex align-items-center py-2 px-3 button whatsapp">
+                    <a href="https://wa.me/+916260618880" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    <span class="ms-2 text-nowrap">+91 6260618880</span>
+                    </a>
+                </span>
+
+                <span class="d-flex align-items-center py-2 px-3 button student_login" *ngIf="!username"  (click)="openModal()">
+                    <a>
+                        <i class="fas fa-user"></i>
+                        <span class="ms-2 text-nowrap"> Student Login</span>
+                    </a>
+                </span>
+                <span class="d-flex align-items-center py-2 px-3 button login"*ngIf="username && username.length > 0"  >
+                    <a>
+                        <i class="fas fa-user"></i>
+<span class="ms-2 text-nowrap">
+  {{ username.length > 10 ? username.slice(0, 10).split(' ')[0] : username.split(' ')[0] }}
+</span>
+
+                    </a>
+                </span>
+                <span class="d-flex align-items-center py-2 px-3 button logout" *ngIf="username && username.length > 0"  (click)="logout()">
+                    <a>
+                        <i class="fa-solid fa-power-off"></i>
+                        <span class="ms-2 text-nowrap">Logout</span>
+                    </a>
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- <nav *ngIf="!isHomeRoute" class="navbar backdrop">
+    <div class="navbar-container container">
+        <input type="checkbox" name="" id="" />
+        <div class="hamburger-lines">
+            <span class="line line1"></span>
+            <span class="line line2"></span>
+            <span class="line line3"></span>
+        </div>
+        <ul class="menu-items">
+            <li class="dropdown">
+              <a href="#">PROGRAMS<i class="fas fa-chevron-down"></i></a>
+              <ul class="dropdown-menu">
+                <li><a href="#">CAT Classroom Coaching</a></li>
+                <li><a href="#">CAT Online Coaching</a></li>
+                <li><a href="#">MBA Online Classes</a></li>
+                <li><a href="#">MBA Night Classes</a></li>
+              </ul>
+            </li>
+            <li><a href="#">ABOUT MBA</a></li>
+            <li><a href="#">FREE RESOURCES</a></li>
+            <li class="dropdown">
+              <a href="#">EXAM<i class="fas fa-chevron-down"></i></a>
+              <ul class="dropdown-menu">
+                <li><a href="#">CAT Test Series</a></li>
+                <li><a href="#">CAT Books & Materials</a></li>
+                <li><a href="#">Non-CAT Online Coaching</a></li>
+                <li><a href="#">Non-CAT Test Series</a></li>
+              </ul>
+            </li>
+            <li><a href="#">B-SCHOOLS</a></li>
+            <li><a href="#">FACULTY</a></li>
+            <li><a href="#">PREPARATION</a></li>
+            <li><a href="#">BLOG</a></li>
+          </ul>
+          
+    </div>
+</nav> -->

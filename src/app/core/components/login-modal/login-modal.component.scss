@@ -1,0 +1,112 @@
+.form-group {
+    position: relative;
+    margin-bottom: 20px;
+  }
+  .form-group i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 1rem;
+  }
+  .form-control {
+    padding-left: 40px;
+    height: 45px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    box-shadow: none;
+    font-size: 0.9rem;
+  }
+  .form-control:focus {
+    border-color: #473179;
+    box-shadow: 0px 0px 5px rgba(71, 49, 121, 0.3);
+  }
+  .submit-btn {
+    background-color: #473179;
+    color: white;
+    border-radius: 4px;
+    height: 45px;
+    border: none;
+    transition: background-color 0.3s ease;
+  }
+  .submit-btn:hover {
+    background-color: #322059;
+  }
+
+  /* Full-width input box with border */
+ng-select {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 14px;
+}
+ng-select .ng-select-container .ng-placeholder {
+  display: none !important;
+}
+
+/* Focus state for the ng-select */
+ng-select.ng-select-focused {
+  border-color: #007bff;
+}
+
+/* Dropdown with white background and border */
+ng-select .ng-dropdown-panel {
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 100%;
+}
+
+/* Adjust the dropdown items */
+ng-select .ng-dropdown-panel .ng-option {
+  padding: 8px;
+  font-size: 14px;
+}
+
+/* Customize the selected item label inside the input box */
+ng-select .ng-select-container .ng-value {
+  font-size: 14px;
+  color: #333;
+}
+
+/* Styling for the clearable icon */
+ng-select .ng-select-container .ng-clear-wrapper {
+  color: #007bff;
+}
+
+// :host ::ng-deep ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-placeholder {
+// color: #646161;
+// padding: 5px 32px;
+// }
+
+:host ::ng-deep ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value  {
+  white-space: nowrap;
+  background: #8779a8 !important;
+  color: white !important;
+  padding: 4px !important;
+  border-radius: 4px !important;
+  margin: 2px !important;
+}
+
+:host ::ng-deep ng-select {
+  height: 43px;
+  padding: 6px;
+}
+:host ::ng-deep .ng-dropdown-panel .scroll-host {
+background: white;
+padding: 7px;
+left: -6px;
+    top: 17px;
+    border: 1px solid grey;
+    border-radius: 4px;
+}
+
+:host ::ng-deep .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+  padding: 3px;
+}
+
+:host ::ng-deep .ng-option-marked{
+background: #EEE7FF;
+}

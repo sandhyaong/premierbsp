@@ -1,0 +1,108 @@
+
+<section class="top-section pt-4 pb-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 col-12 banner">
+          <h2 class="mb-lg-4 mb-2">About This Course: <span>{{courseDetails.courseName}}</span> </h2>
+
+<div [innerHTML]="courseDetails.courseDescription"></div> 
+<section class="AboutCourseSection mt-3">
+  <div class="container ">
+  <div>
+      <a href="tel:6260618880" target="_blank" class="red_button mb-2"><i class="fas fa-phone me-1"></i>  
+          Call To Enroll Course</a>
+  </div>
+  <div>
+      <a href="https://wa.me/+916260618880" target="_blank" class="green_button mb-2"><i class="fab fa-whatsapp  me-1"></i>
+          Whatsapp To Enroll Course</a>
+  </div>
+  <div>
+      <a href="https://wa.me/+916260618880" class="purple_button"><i class="fas fa-shopping-cart  me-1"></i>
+          Buy course</a>
+  </div>
+  </div>
+</section>
+        </div>
+        <div class="col-lg-4 col-12">
+          <div
+            class="card p-4 shadow-lg mt-4"
+            style="border-radius: 12px; max-width: 400px; background-color: #fff"
+          >
+            <h2 class="mb-4 text-bold">Request a Callback</h2>
+            <form [formGroup]="contactForm" (ngSubmit)="RequestACallBack()">
+              <!-- Name Input -->
+              <div class="form-group">
+                <i class="fas fa-user"></i>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Your Name"
+                  formControlName="name"
+                />
+                <div
+                  *ngIf="contactForm.get('name')?.touched && contactForm.get('name')?.errors"
+                  class="text-danger"
+                >
+                  <span *ngIf="contactForm.get('name')?.errors?.['required']">Name is required.</span>
+                </div>
+              </div>
+            
+              <!-- Email Input -->
+              <div class="form-group">
+                <i class="fas fa-envelope"></i>
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="Email"
+                  formControlName="email"
+                />
+                <div
+                  *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.errors"
+                  class="text-danger"
+                >
+                  <span *ngIf="contactForm.get('email')?.errors?.['email']">Invalid email format.</span>
+                </div>
+              </div>
+            
+              <!-- Mobile Number Input -->
+              <div class="form-group">
+                <i class="fas fa-phone-alt"></i>
+                <input
+                  type="tel"
+                  class="form-control"
+                  placeholder="Mobile Number"
+                  formControlName="PhoneNumber"
+                />
+                <div
+                  *ngIf="contactForm.get('PhoneNumber')?.touched && contactForm.get('PhoneNumber')?.errors"
+                  class="text-danger"
+                >
+                  <span *ngIf="contactForm.get('PhoneNumber')?.errors?.['required']">Mobile number is required.</span>
+                  <span *ngIf="contactForm.get('PhoneNumber')?.errors?.['pattern']">Enter a valid 10-digit mobile number.</span>
+                </div>
+              </div>
+            
+              <!-- Message Input -->
+              <div class="form-group">
+                <i class="fas fa-comment-alt"></i>
+                <textarea
+                  class="form-control"
+                  rows="4"
+                  placeholder="Message"
+                  formControlName="message"
+                ></textarea>
+              </div>
+            
+              <!-- Submit Button -->
+              <button type="submit" class="btn submit-btn w-100" [disabled]="contactForm.invalid">
+                SUBMIT
+              </button>
+            
+            </form>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+

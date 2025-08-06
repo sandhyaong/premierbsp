@@ -1,0 +1,338 @@
+<div class="header_menu">
+  <div class="container">
+      <input class="menu-btn" type="checkbox" id="menu-btn" />
+      <label class="menu-icon" for="menu-btn"><span class="navicon"></span></label>
+      <ul class="menu">
+     <li><a (click)="scrollTo('about')">ABOUT {{ExamDetail.examName}}</a></li>
+          <li><a (click)="scrollTo('coaching')" >{{ExamDetail.examName}} COURCES</a></li>
+         
+          <li *ngIf="fileContents.length>0"><a (click)="scrollTo('question')">DOWNLOAD QUESTION PAPER</a></li>
+          <li *ngIf="resultContents.length>0"><a (click)="scrollTo('result')" >RESULTS</a></li>
+          <li *ngIf="ExamDetail.blogs.length>0"><a (click)="scrollTo('blog')" >BLOG</a></li>
+          <li *ngIf="videoContents.length>0"><a (click)="scrollTo('video')" >RELATED VIDEOS</a></li>
+      </ul>
+  </div>
+      </div>
+
+<!-- Top banner section -->
+<section  class="top-section pt-md-5 pdt-4">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-12 banner">
+        <h2><span>Premier Academy</span> {{ExamDetail.examName}} Coaching Programs</h2>
+        <p [innerHTML]="ExamDetail.detailParagraph">
+        </p>
+        <div
+          id="TopbannerCourse"
+          class="carousel slide"
+          data-bs-ride="carousel"
+        >
+
+          <!-- Slides -->
+          <div class="carousel-inner">
+            <div
+              *ngFor="let image of ExamDetail.examBanners; let i = index"
+              class="carousel-item"
+              [class.active]="i === 0"
+            >
+              <img [src]="image.bannerUrl" class="d-block w-100" loading="lazy" alt="banner" />
+            </div>
+          </div>
+          <!-- Controls -->
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#TopbannerCourse"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#TopbannerCourse"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+      <div class="col-lg-4 col-12">
+        <div
+          class="card p-4 shadow-lg mt-4"
+          style="border-radius: 12px; max-width: 400px; background-color: #fff"
+        >
+          <h2 class="mb-4 text-bold">Request a Callback</h2>
+          <form [formGroup]="contactForm" (ngSubmit)="RequestACallBack()">
+            <!-- Name Input -->
+            <div class="form-group">
+              <i class="fas fa-user"></i>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Your Name"
+                formControlName="name"
+              />
+              <div
+                *ngIf="contactForm.get('name')?.touched && contactForm.get('name')?.errors"
+                class="text-danger"
+              >
+                <span *ngIf="contactForm.get('name')?.errors?.['required']">Name is required.</span>
+              </div>
+            </div>
+          
+            <!-- Email Input -->
+            <div class="form-group">
+              <i class="fas fa-envelope"></i>
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email"
+                formControlName="email"
+              />
+              <div
+                *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.errors"
+                class="text-danger"
+              >
+                <span *ngIf="contactForm.get('email')?.errors?.['email']">Invalid email format.</span>
+              </div>
+            </div>
+          
+            <!-- Mobile Number Input -->
+            <div class="form-group">
+              <i class="fas fa-phone-alt"></i>
+              <input
+                type="tel"
+                class="form-control"
+                placeholder="Phone Number"
+                formControlName="PhoneNumber"
+              />
+              <div
+                *ngIf="contactForm.get('PhoneNumber')?.touched && contactForm.get('PhoneNumber')?.errors"
+                class="text-danger"
+              >
+                <span *ngIf="contactForm.get('PhoneNumber')?.errors?.['required']">Mobile number is required.</span>
+                <span *ngIf="contactForm.get('PhoneNumber')?.errors?.['pattern']">Enter a valid 10-digit mobile number.</span>
+              </div>
+            </div>
+          
+            <!-- Message Input -->
+            <div class="form-group">
+              <i class="fas fa-comment-alt"></i>
+              <textarea
+                class="form-control"
+                rows="4"
+                placeholder="Message"
+                formControlName="message"
+              ></textarea>
+            </div>
+          
+            <!-- Submit Button -->
+            <button type="submit" class="btn submit-btn w-100" [disabled]="contactForm.invalid">
+              SUBMIT
+            </button>
+          
+          </form>
+          
+        
+        
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About course Premier Academy -->
+<section  id="about" class="py-5">
+  <div class="container">
+    <ng-container *ngFor="let item of ExamDetail.aboutSection">
+    <div class="row" *ngIf="item.aboutType === 'Exam'">
+      
+      <div class="col-lg-6 col-12 order-lg-1 about-section mt-5">
+        <h2>{{item.title}}</h2>
+        <p [innerHTML]="item.descriptions">
+        <button>Learn More</button>
+      </div>
+      <div class="col-lg-6 col-12 order-lg-2">
+        <div id="AboutCoursecarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img [src]="item.aboutImage" class="d-block w-100" loading="lazy" alt="banner" style="height: 300px;" />
+            </div>
+          </div>
+          <!-- Controls -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#AboutCoursecarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#AboutCoursecarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+        
+
+        
+        
+      </div>
+    </div>
+  </ng-container>
+  </div>
+</section>
+
+<!-- Our Coaching Programs -->
+<section id="coaching" class="py-5 BBACoachingProgramsSection">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-12">
+        <ng-container *ngFor="let item of ExamDetail.aboutSection">
+          <div class="row" *ngIf="item.aboutType === 'Course'">
+        <h2>{{item.title}}</h2>
+        <p [innerHTML]="item.descriptions">
+      </div>
+    </ng-container>
+      </div>
+      <div class="col-lg-4 col-12">
+        <div class="row">
+          <ng-container *ngFor="let data of ExamDetail.courses;let i = index">
+          <div class="col-6">
+            <div [ngClass]="getBoxClass(i)" (click)="navigateToCourseDetails(data.courseID,data.courseName)">
+              <img
+                class="mb-2" width="60px" height="60px"
+                [src]="data.courseIcon"
+                [alt]="data.courseName" loading="lazy"
+              /><br />
+              <a class="mt-2 mb-0"
+                >{{ truncateCourseName(data.courseName, 32) }}<i class="custom-arrow">&gt;</i>
+              </a>
+            </div>
+          </div>
+        </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Download Question Papers -->
+<section id="question" class="downloadPaper py-5" *ngIf="fileContents.length>0">
+  <div class="">
+    <h2>{{ExamDetail.examContentHeaders[0].title}}</h2>
+    
+      <p>{{ExamDetail.examContentHeaders[0].descriptions}}</p>
+
+   
+    <div  [ngClass]="{'scrollable': fileContents.length > 10}" class="container my-5">
+      <table class="table table-bordered custom-table">
+        <tbody>
+          <ng-container
+            *ngFor="let data of fileContents; let i = index"
+          >
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td>{{ data.examContentTitle  }}</td>
+              <td><a (click)="navigateToLink(data.examContentLink,data.examContentId)">Click to Download</a></td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<hr />
+
+<!-- Result -->
+ <section id="result" class="resultSection py-5" *ngIf="resultContents.length>0">
+  <div class="container">
+    <h2>{{ExamDetail.examContentHeaders[1].title}}</h2>
+   
+      <p>{{ExamDetail.examContentHeaders[1].descriptions}}</p>
+     
+   
+    <owl-carousel-o [options]="customOptions">
+      <ng-container *ngFor="let subcategory of resultContents">
+        <ng-template carouselSlide>
+          <div class="profile-card ">
+            <img
+              [src]="subcategory.examContentLink"
+              alt="Profile Image" loading="lazy"
+            />
+            <div class="card-body">
+              <h5>{{subcategory.examContentTitle}}</h5>
+            <p>{{subcategory.examName}}</p>
+            </div>
+          </div>
+        </ng-template>
+      </ng-container>
+    </owl-carousel-o>
+  </div>
+</section>
+
+<!-- Blog -->
+<section id="blog" class="Blog_section py-5" *ngIf="ExamDetail.blogs.length>0">
+  <div class="container ">
+    <h2>{{ExamDetail.examContentHeaders[2].title}}</h2>
+  <p>{{ExamDetail.examContentHeaders[2].descriptions}}</p>
+    <div class="container my-5">
+      <owl-carousel-o [options]="customOptionsForBlog">
+        <ng-container *ngFor="let blog of ExamDetail.blogs">
+          <ng-template carouselSlide>
+            <div class="blog-card" (click)="navigateToBlogdetails(blog.blogID,blog.blogTitle)">
+              <div class="">
+                <img
+                  [src]="blog.blogImage"
+                  alt="ProfnavigateToBlogdetailsile Image" loading="lazy"
+                />
+                <div class="card-body">
+                  <h5>
+                    {{blog.blogTitle}}
+                  </h5>
+                  <p [innerHTML]="truncateCourseName(blog.blogDescription,250)">
+                      {{ isExpanded ? 'Show Less' : 'Show More' }}
+                  </p>
+                 
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </ng-container>
+      </owl-carousel-o>
+    </div>
+  </div>
+</section>
+
+<!-- Related Videos -->
+<section id="video" class="related_videos py-5" *ngIf="videoContents.length>0">
+  <div class="container">
+    <div class="related_videos_text">
+      <h2>{{ExamDetail.examContentHeaders[3].title}}</h2>
+      <p>{{ExamDetail.examContentHeaders[3].descriptions}}</p>
+     
+    </div>
+    <div class="container my-5">
+      <owl-carousel-o [options]="customOptionsForVideos">
+        <ng-container *ngFor="let video of videoContents; trackBy: trackByFn">
+    
+
+          <ng-template carouselSlide>
+            <div class="card">
+              <div class="card-img">
+                <iframe
+  [src]="video.examContentLink"
+  title="YouTube video player"
+  frameborder="0"
+  allow="clipboard-write; picture-in-picture"
+  allowfullscreen>
+</iframe>
+
+              </div>
+            </div>
+          </ng-template>
+        </ng-container>
+      </owl-carousel-o>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+
+<!-- BANNER -->
+<section>
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+ 
+    <!-- Slides -->
+    <div class="carousel-inner">
+      <div 
+        *ngFor="let image of BannerImages; let i = index" 
+        class="carousel-item" 
+        [class.active]="i === 0">
+        <img [src]="image.url" loading="lazy" class="d-block w-100" alt="banner">
+      </div>
+    </div>
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</section>
+
+<div class="container">
+<!-- What are you looking for? -->
+<section class="Banner_middle">
+<h2>What are you <span>looking for?</span> </h2>
+<p class="banner_text">Prepare for NEET, IITJEE, Foundation/Tuition, CUET, BBA, CGPSC, UPSC, Bank, SSC and more. Achieve your career goals and make your parents proud.</p>
+
+<div class="card-container">
+    <div
+      class="card m-2"
+      *ngFor="let exam of examList"
+    >
+    <!--  -->
+      <div class="card-img" (click)="navigateToCourse(exam.examID,exam.examName)">
+        <img [src]="exam.icon" [alt]="exam.examName" loading="lazy" />
+        <!-- <span *ngIf="feature.isNew" class="new-badge">New</span> -->
+      </div>
+      <p>{{ exam.examName }}</p>
+    </div>
+  </div>
+</section>
+</div>

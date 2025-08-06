@@ -1,0 +1,222 @@
+.card {
+    border: none;
+  }
+  
+  .form-group {
+    position: relative;
+    margin-bottom: 20px;
+  }
+  .form-group i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 1rem;
+  }
+  .form-control {
+    padding-left: 40px;
+    height: 45px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    box-shadow: none;
+    font-size: 0.9rem;
+  }
+  .form-control:focus {
+    border-color: #473179;
+    box-shadow: 0px 0px 5px rgba(71, 49, 121, 0.3);
+  }
+  .submit-btn {
+    background-color: #473179;
+    color: white;
+    border-radius: 4px;
+    height: 45px;
+    border: none;
+    transition: background-color 0.3s ease;
+  }
+  .submit-btn:hover {
+    background-color: #322059;
+  }
+
+  .banner h2{
+    font-size: 30px;
+    font-weight: 600;
+    margin-top: 20px;
+    color: #473179;
+  }
+
+  .banner p{
+    color: #000;
+  }
+
+  .banner h2 span{
+color: #e31e24;
+  }
+  .top-section{
+    background-color: #fff2f2;
+  }
+
+  .AboutCourseSection h2{
+color: #473179;
+font-size: 40px;
+    font-weight: 600;
+    margin-top: 20px;
+  }
+
+  .AboutCourseSection p{
+    color: #696984;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .AboutCourseSection ul li{
+    color: #696984;
+    line-height: 1.8;
+    font-weight: 500;
+  }
+  .red_button{
+    color: white;
+    background: #E31E24;
+    border-radius: 60px;
+    border: none;
+    width: 300px;
+    font-size: 17px;
+   height: 45px;
+   justify-content: center;
+   display: flex
+;
+   align-content: center;
+   flex-wrap: wrap;
+   text-decoration: none;
+    // padding: 7px 25px;
+  }
+  .red_button:hover{
+    background: #f8151c;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+  }
+  .green_button{
+    color: white;
+    background: #18C87F;
+    border-radius: 60px;
+    border: none;
+    width: 300px;
+    height: 45px;
+    font-size: 17px;
+    justify-content: center;
+        display: flex
+;
+        align-content: center;
+        flex-wrap: wrap;
+        text-decoration: none;
+    // padding: 7px 25px;
+  }
+  .green_button:hover{
+    background: #10e18a;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+  }
+  .purple_button{
+    color: white;
+    background: #473179;
+    border-radius: 60px;
+    border: none;
+    width: 300px;
+    height: 45px;
+    font-size: 17px;
+    // padding: 7px 25px;
+    justify-content: center;
+        display: flex
+;
+        align-content: center;
+        flex-wrap: wrap;
+        text-decoration: none;
+  }
+  .purple_button:hover{
+    background: #523598;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  .order-lg-1 {
+    order: 1;
+  }
+  
+  .order-lg-2 {
+    order: 2;
+  }
+
+  @media (max-width: 991.98px) {
+    .shadow-lg{
+        max-width: none !important; 
+  width: auto; 
+    }
+
+    .order-lg-1 {
+        order: 2 !important;
+      }
+    
+      .order-lg-2 {
+        order: 1 !important;
+      }
+     
+  }
+  @media (max-width: 576px) {
+    .banner h2{
+        font-size: 19px;
+        text-align: center;
+      }
+      .banner p{
+        font-size: 12px;
+        text-align: center;
+      }
+      .AboutCourseSection h2{
+        font-size: 19px;
+        text-align: center;
+      }
+      .AboutCourseSection p{
+        font-size: 12px;
+        text-align: center;
+      }
+      .AboutCourseSection ul li{
+     font-size: 12px;
+      }
+
+      .green_button{
+        width: 275px;
+        height: 40px;
+        font-size: 15px;
+        margin: auto;
+        display: table;
+        justify-content: center;
+        display: flex
+;
+        align-content: center;
+        flex-wrap: wrap;
+        text-decoration: none;
+    }
+    .red_button{
+        width: 275px;
+        height: 40px;
+        font-size: 15px;
+        margin: auto;
+        display: table;
+        justify-content: center;
+        display: flex
+;
+        align-content: center;
+        flex-wrap: wrap;
+        text-decoration: none;
+    }
+    .purple_button{
+        width: 275px;
+        height: 40px;
+        font-size: 15px;
+        margin: auto;
+        display: table;
+        justify-content: center;
+        display: flex
+;
+        align-content: center;
+        flex-wrap: wrap;
+        text-decoration: none;
+    }
+  }
+  

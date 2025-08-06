@@ -1,0 +1,162 @@
+.Banner_middle {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.carousel-control-next, .carousel-control-prev {
+  width: 50px;
+    height: 70px;
+    background: #356c9f;
+    opacity: 0.5;
+    top: 40%;
+    border: 2px solid #ffffff;
+}
+.carousel-control-prev{
+  left: 20px;
+}
+
+
+.carousel-control-next {
+  right: 20px;
+}
+
+.Banner_middle h2 {
+  color: #473179;
+  font-size: 50px;
+  font-weight: 600;
+  line-height: 1;
+}
+.banner_text {
+  line-height: 1.5;
+  max-width: 60%;
+  margin: 0 auto 50px;
+}
+
+.Banner_middle h2 span {
+  color: #fa0e10;
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+
+.card {
+  background-color: #fff;
+  box-shadow: 0 0px 23px 5px rgb(0 0 0 / 5%);
+  border-radius: 15px;
+  text-align: center;
+  width: 212px;
+  padding: 35px 20px;
+  // transition: transform 0.2s ease-in-out;
+  position: relative;
+  border: 3px solid transparent;
+  cursor: pointer;
+}
+
+.card:hover {
+  box-shadow: none;
+  border: 3px solid #473179;
+  transition: 1.5s;
+}
+
+.card:hover .card-img {
+  animation-name: wobble-vertical;
+  animation-duration: 1s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  transition: 1.5s;
+}
+
+@keyframes wobble-vertical {
+  16.65% {
+    transform: translateY(20px);
+  }
+  33.3% {
+    transform: translateY(-12px);
+  }
+  49.95% {
+    transform: translateY(4px);
+  }
+  66.6% {
+    transform: translateY(-2px);
+  }
+  83.25% {
+    transform: translateY(1px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.card img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 16px;
+  color: #333;
+  font-weight: 500;
+  margin: 0;
+}
+
+.new-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background-color: red;
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 5px;
+}
+
+@media (max-width: 576px) {
+  .Banner_middle h2 {
+    font-size: 25px;
+  }
+  .carousel-control-prev {
+    display: none !important;
+}
+.carousel-control-next {
+  display: none !important;
+}
+  .banner_text {
+    line-height: 1.2;
+    max-width: 90%;
+    margin: 0 auto 30px;
+  }
+  .card {
+    background-color: #fff;
+    box-shadow: 0 0px 23px 5px rgba(0, 0, 0, 0.05);
+    border-radius: 15px;
+    text-align: center;
+    width: 97px;
+    padding: 10px 10px;
+    position: relative;
+    border: 3px solid transparent;
+  }
+  .card img {
+    width: 40px;
+    height: 50px;
+    margin-bottom: 1px;
+  }
+  .card p {
+    font-size: 11px;
+  }
+  .new-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: red;
+    color: #fff;
+    font-size: 7px;
+    padding: 4px 4px;
+    border-radius: 5px;
+    line-height: 1;
+  }
+}

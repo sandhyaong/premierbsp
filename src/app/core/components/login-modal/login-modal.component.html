@@ -1,0 +1,85 @@
+<div class="modal-header">
+  <h2>Login or Sign Up</h2>
+  <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+</div>
+<div class="modal-body">
+  <div id="recaptcha-container"></div>
+  <form [formGroup]="form" >
+    <!-- Mobile Number Input -->
+    <div class="form-group">
+      <i class="fas fa-phone-alt"></i>
+      <input
+        type="tel"
+        class="form-control"
+        placeholder="Mobile Number"
+        formControlName="phoneNumber"
+        required
+        [disabled]="isNameRequired"
+      />
+      <!-- Show error message for Mobile Number field -->
+      <div *ngIf="form.controls['phoneNumber'].invalid && form.controls['phoneNumber'].touched" class="text-danger">
+        <div *ngIf="form.controls['phoneNumber'].errors?.['required']">Mobile number is required.</div>
+        <div *ngIf="form.controls['phoneNumber'].errors?.['pattern']">Please enter a valid mobile number (10 digits).</div>
+      </div>
+    </div>
+
+    <!-- Name Input -->
+    <div *ngIf="isNameRequired" class="form-group">
+      <i class="fas fa-user"></i>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Your Name"
+        formControlName="name"
+        required
+        [disabled]="showOTPfield"
+      />
+      <!-- Show error message for Name field -->
+      <div *ngIf="form.controls['name'].invalid && form.controls['name'].touched" class="text-danger">
+        Name is required.
+      </div>
+    </div>
+
+    <!-- Email Input -->
+    <div *ngIf="isNameRequired" class="form-group">
+      <i class="fas fa-envelope"></i>
+      <input
+        type="email"
+        class="form-control"
+        placeholder="Email"
+        formControlName="email"
+        [disabled]="showOTPfield"
+      />
+      <!-- Show error message for Email field -->
+      <div *ngIf="form.controls['email'].invalid && form.controls['email'].touched" class="text-danger">
+        <div *ngIf="form.controls['email'].errors?.['email']">Please enter a valid email address.</div>
+      </div>
+    </div>
+
+    
+
+  </form> 
+  <ng-select *ngIf="isNameRequired"
+  #inputElement 
+  [items]="examList"  
+  bindLabel="name"  
+  bindValue="id"  
+  placeholder="Select exams" 
+  [(ngModel)]="selectedExams"  
+  [multiple]="true" 
+  [searchable]="true"  
+  [clearable]="true"
+  (change)="onChange()">  ]
+</ng-select>
+<button type="submit" *ngIf="!showOTPfield && !isNameRequired" (click)="onMobileChange()"  class="btn submit-btn w-100" >SUBMIT</button>
+  <!-- Submit Button -->
+  <button type="submit" *ngIf="!showOTPfield && isNameRequired" (click)="onSubmit()" class="btn submit-btn w-100 mt-4" [disabled]="form.invalid ">SUBMIT</button>
+  <input
+  type="tel"
+  class="form-control mt-3"
+  placeholder="Enter OTP"
+ [(ngModel)]="verificationCode"
+ *ngIf="showOTPfield" 
+/>
+<button *ngIf="showOTPfield" type="submit" class="btn submit-btn w-100 mt-4" (click)="verifyCode()" >SUBMIT OTP</button>
+</div>

@@ -1,0 +1,13 @@
+<section class="blog_details">
+    <div class="container mt-5">
+        <div class="row">
+        <div class="col-6 mt-5">
+            <h2>{{blogDetails.blogName}}</h2>
+            <p [innerHTML]="blogDetails.blogDescription"></p>
+        </div>
+        <div class="col-6">
+            <img [src]="blogDetails.blogImage" loading="lazy" alt="">
+        </div>
+    </div>
+    </div>
+</section>

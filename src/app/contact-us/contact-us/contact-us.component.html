@@ -1,0 +1,135 @@
+
+  <div class="container py-5">
+    <div class="row align-items-center">
+      <!-- Left Section: Form -->
+      <div class="col-lg-6 contact_us_text">
+        <h1 class="mb-3">
+          Get in <span class="text-danger">Touch</span>
+        </h1>
+        <p class=" mb-4">Have questions or need assistance? Get in touch with us today!
+        </p>
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+          <!-- Name Field -->
+          <div class="mb-3">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Name *"
+              formControlName="name"
+            />
+            <div
+              *ngIf="contactForm.get('name')?.touched && contactForm.get('name')?.errors"
+              class="text-danger"
+            >
+              <span *ngIf="contactForm.get('name')?.errors?.['required']">Name is required.</span>
+            </div>
+          </div>
+        
+          <!-- Email Field -->
+          <div class="mb-3">
+            <input
+              type="email"
+              class="form-control"
+              placeholder="Email"
+              formControlName="email"
+            />
+            <div
+              *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.errors"
+              class="text-danger"
+            >
+              <span *ngIf="contactForm.get('email')?.errors?.['email']">Invalid email address.</span>
+            </div>
+          </div>
+        
+          <!-- Phone Number Field -->
+          <div class="mb-3">
+            <input
+              type="tel"
+              class="form-control"
+              placeholder="Phone number *"
+              formControlName="phoneNumber"
+            />
+            <div
+              *ngIf="contactForm.get('phoneNumber')?.touched && contactForm.get('phoneNumber')?.errors"
+              class="text-danger"
+            >
+              <span *ngIf="contactForm.get('phoneNumber')?.errors?.['required']">Phone number is required.</span>
+              <span *ngIf="contactForm.get('phoneNumber')?.errors?.['pattern']">Phone number must be 10 digits.</span>
+            </div>
+          </div>
+        
+          <!-- Message Field -->
+          <div class="mb-3">
+            <textarea
+              class="form-control"
+              rows="4"
+              placeholder="Message"
+              formControlName="message"
+            ></textarea>
+          </div>
+        
+          <!-- Submit Button -->
+          <button type="submit" class="submit_btn" [disabled]="contactForm.invalid">
+            Submit
+          </button>
+        </form>
+        
+        
+      </div>
+
+      <!-- Right Section: Contact Cards -->
+      <div class="col-lg-6">
+        <div class="contact-cards">
+            <!-- Call Card -->
+            <div class="card">
+              <div class="card-header call">
+                <i class="fas fa-phone"></i>
+                <span>Call</span>
+              </div>
+              <div class="card-content">
+                <p class="info">+91 6260618880</p>
+                <p class="desc">You Can Call Directly</p>
+                <a href="tel:6260618880" target="_blank" class="action-button call-btn">Go To Call</a>
+              </div>
+            </div>
+          
+            <!-- WhatsApp Card -->
+            <div class="card">
+              <div class="card-header whatsapp">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+              </div>
+              <div class="card-content">
+                <p class="info">+91 6260618880</p>
+                <p class="desc">You Can WhatsApp Directly</p>
+                <a href="https://wa.me/+916260618880" target="_blank" class="action-button whatsapp-btn">Go To WhatsApp</a>
+              </div>
+            </div>
+          
+            <!-- Email Card -->
+            <div class="card">
+              <div class="card-header email">
+                <i class="fas fa-envelope"></i>
+                <span>Email</span>
+              </div>
+              <div class="card-content">
+                <p class="info">info&#64;premierbsp.com</p>
+                <p class="desc">You Can Mail Directly</p>
+                <a href="mailto:info@premierbsp.com" target="_blank" class="action-button email-btn">Go To Mail</a>
+              </div>
+            </div>
+          
+            <!-- Address Card -->
+            <div class="card">
+              <div class="card-header address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Address</span>
+              </div>
+              <div class="card-content">
+                <p class="info mb-2">Gumber Complex, In Front Of Old High Court, Bilaspur</p>
+                    <a href="https://maps.app.goo.gl/GY4Ai9W7PdKRmJ7k8" target="_blank" class="action-button address-btn">Go to MAP</a>
+          
+      </div>
+    </div>
+  </div>
+ 
